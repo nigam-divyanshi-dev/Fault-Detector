@@ -1,4 +1,4 @@
-# 🔍 Surface Fault Detection using Deep Learning (VGG16)
+# 🔍 Fault Detection using Deep Learning (VGG16)
 
 A deep learning-based image classification project that detects surface defects from industrial images using **Transfer Learning with VGG16**. The model is trained to classify products into different fault categories, enabling automated quality inspection in manufacturing environments.
 
