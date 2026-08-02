@@ -1,39 +1,195 @@
-AI-Powered Fault Detection for Product Reliability
+# 🔍 Surface Fault Detection using Deep Learning (VGG16)
 
-This project leverages deep learning, specifically transfer learning with the VGG16 model, to automatically detect manufacturing defects in industrial components. The trained model is deployed in a user-friendly web application built with Flask.
+A deep learning-based image classification project that detects surface defects from industrial images using **Transfer Learning with VGG16**. The model is trained to classify products into different fault categories, enabling automated quality inspection in manufacturing environments.
 
-Features
+---
 
-● High-Accuracy Defect Detection: Utilizes a pre-trained VGG16 model, fine-tuned to achieve high accuracy in classifying products as "Good" or "Defective." ● Web-Based Interface: A clean, modern, and mobile-responsive web application for easy interaction. ● Real-Time Prediction: Users can upload an image of a product and receive an instant quality analysis. ● Live Image Preview: The interface provides an instant preview of the uploaded image before analysis.
+## 📖 Project Overview
 
-Technology Stack
+Manual inspection of industrial products is time-consuming and prone to human error. This project leverages **Convolutional Neural Networks (CNNs)** with a pre-trained **VGG16** architecture to automatically identify defects from product images.
 
-● Backend: Python, Flask ● Machine Learning: TensorFlow, Keras ● Model Architecture: VGG16 (Transfer Learning) ● Frontend: HTML5, CSS3, JavaScript ● Data Handling: NumPy
+The model extracts high-level visual features from images and classifies them into predefined defect classes with high accuracy.
 
-Project Structure
+---
 
-The project is organized into a standard Flask application structure.
+## ✨ Features
 
-/Fault_Detection_App | |-- static/ | |-- style.css | |-- hero-background.png | |-- icon-email.png | |-- icon-phone.png | -- icon-location.png | |-- templates/ |   |-- index.html |   |-- about.html |   |-- contact.html |   |-- predict.html |   -- result.html | |-- uploads/ | (This folder is created automatically to store uploaded images) | |-- app.py `-- Vgg16_97.h5
+- Image-based fault detection
+- Transfer Learning using VGG16
+- Data Augmentation for improved generalization
+- Automatic feature extraction
+- Model training and evaluation
+- Saved trained model for future predictions
 
-● app.py: The main Flask script that runs the web server and handles prediction logic. ● Vgg16_97.h5: The saved, pre-trained Keras model. ● templates/: Contains all the HTML files for the different web pages. ● static/: Contains all static assets like the CSS stylesheet, background image, and icons.
+---
 
-Setup and Installation
+## 🖼️ Sample Image
 
-To run this project locally, follow these steps:
+Example of an industrial component inspected by the model:
 
-Clone the repository: Bash git clone https://github.com/your-username/your-repository-name.git cd your-repository-name
+<p align="center">
+  <img src="Product1.jpg" width="350" alt="Surface Fault Detection Sample">
+</p>
 
-Install the required dependencies: It is recommended to use a virtual environment. Bash pip install flask tensorflow numpy
+---
 
-Run the application: Execute the following command in your terminal. Bash python app.py
+## 📂 Dataset
 
-Access the application: Open your web browser and navigate to: http://127.0.0.1:5000
+The dataset consists of industrial product images categorized into different classes representing normal and defective components.
 
-Usage
+The images are automatically loaded using TensorFlow's image preprocessing utilities.
 
-Navigate to the homepage and click "Begin Analysis".
-On the prediction page, click the "Choose File" button to select an image of a product.
-The selected image will be previewed on the page.
-Click the "Run Analysis" button to get the prediction.
-The result page will display the analyzed image and the model's prediction of its quality status.
+---
+
+## 🛠️ Tech Stack
+
+- Python
+- TensorFlow
+- Keras
+- VGG16 (Transfer Learning)
+- NumPy
+- Matplotlib
+- Google Colab
+
+---
+
+## 🧠 Model Architecture
+
+- Pre-trained **VGG16**
+- ImageDataGenerator for preprocessing
+- Feature Extraction
+- Flatten Layer
+- Fully Connected Dense Layers
+- Softmax Output Layer
+
+---
+
+## 📁 Project Structure
+
+```
+Surface-Fault-Detection/
+│
+├── Fault_Detection_Model_Training.ipynb
+├── Product1.jpg
+├── Vgg16_97.h5
+├── dataset/
+│   ├── train/
+│   ├── validation/
+│   └── test/
+├── README.md
+└── .gitignore
+```
+
+---
+
+## ⚙️ Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/your-username/Surface-Fault-Detection.git
+```
+
+Move into the project folder:
+
+```bash
+cd Surface-Fault-Detection
+```
+
+Install dependencies:
+
+```bash
+pip install tensorflow numpy matplotlib pillow
+```
+
+---
+
+## ▶️ Training
+
+Run the notebook:
+
+```bash
+jupyter notebook Fault_Detection_Model_Training.ipynb
+```
+
+or open it in **Google Colab**.
+
+---
+
+## 🚀 Prediction
+
+Load the trained model:
+
+```python
+from tensorflow.keras.models import load_model
+
+model = load_model("Vgg16_97.h5")
+```
+
+Predict on a new image after preprocessing it to the required input size.
+
+---
+
+## 📊 Workflow
+
+1. Load Dataset
+2. Preprocess Images
+3. Perform Data Augmentation
+4. Load Pre-trained VGG16 Model
+5. Train the Classification Head
+6. Validate Model Performance
+7. Save the Trained Model
+8. Predict Fault Classes on New Images
+
+---
+
+## 🎯 Applications
+
+- Manufacturing Quality Inspection
+- Surface Defect Detection
+- Automated Visual Inspection
+- Industrial Automation
+- Smart Factory Solutions
+- AI-based Quality Control
+
+---
+
+## 🔮 Future Improvements
+
+- Real-time defect detection using a webcam
+- Streamlit or Flask deployment
+- Support for multiple industrial datasets
+- Object detection with YOLO
+- Explainable AI using Grad-CAM
+- Edge deployment on embedded devices
+
+---
+
+## 📦 Requirements
+
+- Python 3.9+
+- TensorFlow
+- Keras
+- NumPy
+- Matplotlib
+- Pillow
+
+Install all dependencies:
+
+```bash
+pip install tensorflow keras numpy matplotlib pillow
+```
+
+---
+
+## 👩‍💻 Author
+
+**Divyanshi Nigam**
+
+B.Tech Computer Science Engineering Student
+
+---
+
+## ⭐ Support
+
+If you found this project useful, please consider **starring ⭐ the repository** and sharing your feedback!
